@@ -39,12 +39,12 @@ function AboutUsPage() {
     },
     {
       name: "Bibek Joshi",
-      role: "Operations Manager",
+      role: "Co-founder & Operations Manager",
       location: "Kanchanpur, Nepal",
       bio: "Operational strategist ensuring top-tier safety screening, verification mapping, and seamless coordination between local communities, parent requests, and teaching cohorts.",
       image: manager, 
       phone: "+977 986-8736074",
-      email: "bebikjoshi1@gmail.com"
+      email: "bebikjoshi118@gmail.com"
     },
     {
       name: "Bikash Dhami",
@@ -128,6 +128,70 @@ function AboutUsPage() {
           <p className="text-sm md:text-base text-slate-500 max-w-2xl mx-auto font-medium leading-relaxed">
             We are building the definitive home tuition hub for Nepal. By merging cutting-edge proximity tracking with an absolute focus on security, we bring elite micro-classrooms right to your living room.
           </p>
+        </section>
+
+        {/* LEADERSHIP TEAM SECTION */}
+        <section className="max-w-5xl mx-auto space-y-8">
+          <div className="text-center">
+            <h2 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tight flex items-center justify-center gap-2">
+              <Users className="text-blue-600" size={24} /> Meet Our Leadership
+            </h2>
+            <p className="text-xs text-slate-400 font-bold uppercase tracking-wider mt-1">
+              The minds driving education technology from Kanchanpur, Nepal
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {team.map((member, index) => (
+              <div 
+                key={index} 
+                className="bg-white border border-slate-200/60 rounded-3xl p-5 shadow-2xs hover:shadow-md transition duration-300 flex flex-col justify-between group"
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center gap-4">
+                    <div className="w-16 h-16 rounded-2xl overflow-hidden bg-slate-100 ring-4 ring-slate-50 shrink-0">
+                      <img 
+                        src={member.image} 
+                        alt={member.name} 
+                        className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                      />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-1.5">
+                        <h3 className="text-base font-black text-slate-900 truncate">
+                          {member.name}
+                        </h3>
+                        <CheckCircle2 size={14} className="text-blue-500 fill-blue-500/10 shrink-0" strokeWidth={3} />
+                      </div>
+                      <p className="text-xs font-extrabold text-blue-600 leading-tight">{member.role}</p>
+                      <span className="text-[10px] text-slate-400 font-bold flex items-center gap-0.5 mt-0.5">
+                        <MapPin size={11} className="text-slate-400" /> {member.location}
+                      </span>
+                    </div>
+                  </div>
+
+                  <p className="text-xs text-slate-600 leading-relaxed font-medium pt-1">
+                    {member.bio}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2 pt-4 border-t border-slate-50 mt-5">
+                  <a 
+                    href={`tel:${member.phone}`} 
+                    className="py-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-xl text-xs font-black flex items-center justify-center gap-1.5 transition"
+                  >
+                    <PhoneCall size={12} /> Call
+                  </a>
+                  <button 
+                    onClick={() => handleEmailInitiation(member.name, member.email)}
+                    className="py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-black flex items-center justify-center gap-1.5 transition shadow-2xs cursor-pointer"
+                  >
+                    <Mail size={12} /> Mail
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
         </section>
 
         <section className="max-w-4xl mx-auto bg-white border border-slate-200/80 rounded-3xl p-6 md:p-10 shadow-xs relative overflow-hidden">
@@ -215,69 +279,7 @@ function AboutUsPage() {
           </div>
         </section>
 
-        {/* LEADERSHIP TEAM SECTION */}
-        <section className="max-w-5xl mx-auto space-y-8">
-          <div className="text-center">
-            <h2 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tight flex items-center justify-center gap-2">
-              <Users className="text-blue-600" size={24} /> Meet Our Leadership
-            </h2>
-            <p className="text-xs text-slate-400 font-bold uppercase tracking-wider mt-1">
-              The minds driving education technology from Kanchanpur, Nepal
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {team.map((member, index) => (
-              <div 
-                key={index} 
-                className="bg-white border border-slate-200/60 rounded-3xl p-5 shadow-2xs hover:shadow-md transition duration-300 flex flex-col justify-between group"
-              >
-                <div className="space-y-4">
-                  <div className="flex items-center gap-4">
-                    <div className="w-16 h-16 rounded-2xl overflow-hidden bg-slate-100 ring-4 ring-slate-50 shrink-0">
-                      <img 
-                        src={member.image} 
-                        alt={member.name} 
-                        className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-                      />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-1.5">
-                        <h3 className="text-base font-black text-slate-900 truncate">
-                          {member.name}
-                        </h3>
-                        <CheckCircle2 size={14} className="text-blue-500 fill-blue-500/10 shrink-0" strokeWidth={3} />
-                      </div>
-                      <p className="text-xs font-extrabold text-blue-600 leading-tight">{member.role}</p>
-                      <span className="text-[10px] text-slate-400 font-bold flex items-center gap-0.5 mt-0.5">
-                        <MapPin size={11} className="text-slate-400" /> {member.location}
-                      </span>
-                    </div>
-                  </div>
-
-                  <p className="text-xs text-slate-600 leading-relaxed font-medium pt-1">
-                    {member.bio}
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2 pt-4 border-t border-slate-50 mt-5">
-                  <a 
-                    href={`tel:${member.phone}`} 
-                    className="py-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-xl text-xs font-black flex items-center justify-center gap-1.5 transition"
-                  >
-                    <PhoneCall size={12} /> Call
-                  </a>
-                  <button 
-                    onClick={() => handleEmailInitiation(member.name, member.email)}
-                    className="py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-black flex items-center justify-center gap-1.5 transition shadow-2xs cursor-pointer"
-                  >
-                    <Mail size={12} /> Mail
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
+        
 
         <SocialMedia />
 

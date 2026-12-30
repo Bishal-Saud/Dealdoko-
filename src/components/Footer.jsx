@@ -23,10 +23,7 @@ function Footer() {
             </div>
 
             <p className="text-sm text-slate-400 leading-relaxed">
-              The premier platform for verified home tuition in Nepal. We
-              connect students across all 77 districts with expert, verified
-              local tutors for personalized academic success. Based in
-              Kanchanpur, serving the nation.
+             Verified home tuition across Mahendranagar, Gaddachauki, Suda, Gobariya, Bhasai, Jhalari, Brahmadev, Bedkot (Daiji), Chandani, and Dodhara. Based in Kanchanpur, connecting students with trusted local tutors for better grades.
             </p>
           </section>
 

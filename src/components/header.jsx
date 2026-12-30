@@ -56,6 +56,24 @@ function Header() {
   const [searchQuery, setSearchQuery] = useState("");
 
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [showLocationDropdown, setShowLocationDropdown] = useState(false);
+
+const availableLocations = [
+  "Mahendranagar (Bhimdatta Bazaar)",
+  "Gaddachauki",
+  "Suda",
+  "Gobariya",
+  "Bhasai",
+  "Jhalari",
+  "Brahmadev",
+  "Bedkot (Daiji)",
+  "Chandani",
+  "Dodhara",
+];
+
+const filteredLocations = availableLocations.filter((loc) =>
+  loc.toLowerCase().includes(searchQuery.toLowerCase())
+);
 
   const fetchUserProfileData = async (userId) => {
     try {
@@ -333,9 +351,9 @@ function Header() {
             </div>
           </div>
 
-          {/* Managed Search Bar Input Block */}
+          {/* Managed Search Bar Input Block Paused */} 
 
-          <div className="relative flex-1 max-w-2xl mx-auto w-full">
+          {/* <div className="relative flex-1 max-w-2xl mx-auto w-full">
             <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
               <Search size={18} />
             </span>
@@ -352,7 +370,64 @@ function Header() {
               }}
               className="w-full pl-10 pr-4 py-2.5 bg-gray-100 border rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500/20 focus:bg-white transition"
             />
-          </div>
+          </div> */}
+          <div className="relative flex-1 max-w-2xl mx-auto w-full">
+  <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+    <Search size={18} />
+  </span>
+
+  <input
+    type="text"
+    placeholder="Search available location (e.g. Mahendranagar, Dodhara)"
+    value={searchQuery}
+    onFocus={() => setShowLocationDropdown(true)}
+    onBlur={() => setTimeout(() => setShowLocationDropdown(false), 150)}
+    onChange={(e) => {
+      setSearchQuery(e.target.value);
+      setShowLocationDropdown(true);
+    }}
+    onKeyDown={(e) => {
+      if (e.key === "Enter") {
+        setShowLocationDropdown(false);
+        executeSearchRouting();
+      }
+    }}
+    className="w-full pl-10 pr-4 py-2.5 bg-gray-100 border rounded-xl text-sm outline-none focus:ring-2 focus:ring-blue-500/20 focus:bg-white transition"
+  />
+
+  {/* Available Locations Dropdown */}
+  {showLocationDropdown && (
+    <div className="absolute left-0 right-0 mt-1.5 bg-white border border-gray-200 rounded-xl shadow-lg z-50 max-h-64 overflow-y-auto">
+      <div className="px-3 py-2 text-[11px] font-bold text-gray-400 uppercase tracking-wider border-b border-gray-100">
+        Available Locations
+      </div>
+
+      {filteredLocations.length > 0 ? (
+        <ul className="py-1">
+          {filteredLocations.map((location) => (
+            <li key={location}>
+              <button
+                type="button"
+                onMouseDown={() => {
+                  setSearchQuery(location);
+                  setShowLocationDropdown(false);
+                  executeSearchRouting();
+                }}
+                className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors cursor-pointer"
+              >
+                {location}
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div className="px-4 py-3 text-sm text-gray-500 text-center">
+          No available location found
+        </div>
+      )}
+    </div>
+  )}
+</div>
 
           {/* Desktop Actions */}
 
@@ -363,14 +438,14 @@ function Header() {
             >
               <Home size={18} /> Home
             </Link>
-            <Link
+            {/* <Link
               to="/success-reports"
               className="text-slate-600 hover:text-emerald-600 font-semibold flex items-center gap-1.5 transition-colors duration-150"
             >
               <Sparkles size={18} className="text-emerald-500" /> Success Board
-            </Link>
-
-            <button
+            </Link> */}
+{/* chat system - paused? */}
+            {/* <button
               onClick={handleOpenChat}
               className="text-gray-600 hover:text-blue-600 font-semibold flex items-center gap-1 transition cursor-pointer relative"
             >
@@ -386,7 +461,28 @@ function Header() {
               </div>
 
               <span>Messages</span>
-            </button>
+            </button> */}
+
+            {/* Direct whatsApp  */}
+            <a
+  href="https://wa.me/9779805782305"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="text-gray-600 hover:text-green-600 font-semibold flex items-center gap-1 transition cursor-pointer relative group"
+>
+  <div className="relative">
+    <MessageSquare
+      size={18}
+      className="text-gray-500 group-hover:text-green-500 transition-colors"
+    />
+
+    {hasNewMessage && (
+      <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-white" />
+    )}
+  </div>
+
+  <span>WhatsApp</span>
+</a>
 
             {isVerifiedSeller && (
               <Link
@@ -436,7 +532,8 @@ function Header() {
           <span>Home</span>
         </Link>
 
-        <button
+{/* Chat System */}
+        {/* <button
           onClick={handleOpenChat}
           className="flex flex-col items-center gap-1 text-gray-400 text-[10px] relative"
         >
@@ -447,16 +544,30 @@ function Header() {
           )}
 
           <span>Messages</span>
-        </button>
+        </button> */}
+        <a
+  href="https://wa.me/9779868813739"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="flex flex-col items-center gap-1 text-gray-400 hover:text-green-500 transition-colors text-[10px] relative"
+>
+  <MessageSquare size={20} />
 
-        <Link
+  {hasNewMessage && (
+    <span className="absolute top-0 right-1 flex h-2 w-2 rounded-full bg-red-500 ring-2 ring-white" />
+  )}
+
+  <span>WhatsApp</span>
+</a>
+
+        {/* <Link
           to={isVerifiedSeller ? "/seller-dashboard" : "/role"}
           className="flex flex-col items-center gap-1 text-gray-400 hover:text-blue-600 text-[10px] transition"
         >
           <PlusCircle size={20} />
 
           <span>Sell</span>
-        </Link>
+        </Link> */}
 
         <Link
           to="/aboutus"
