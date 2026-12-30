@@ -41,7 +41,7 @@ function AboutUsPage() {
       name: "Bibek Joshi",
       role: "Co-founder & Operations Manager",
       location: "Kanchanpur, Nepal",
-      bio: "Operational strategist ensuring top-tier safety screening, verification mapping, and seamless coordination between local communities, parent requests, and teaching cohorts.",
+      bio: "Co-Founder & Operations Manager driving operational excellence and educational accessibility at TolPath. Combining a Computer Science background, teaching experience, and community leadership to build trusted tutor networks, strengthen educational connections, and deliver seamless learning experiences.",
       image: manager, 
       phone: "+977 986-8736074",
       email: "bebikjoshi118@gmail.com"
