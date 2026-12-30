@@ -438,12 +438,6 @@ const filteredLocations = availableLocations.filter((loc) =>
             >
               <Home size={18} /> Home
             </Link>
-            {/* <Link
-              to="/success-reports"
-              className="text-slate-600 hover:text-emerald-600 font-semibold flex items-center gap-1.5 transition-colors duration-150"
-            >
-              <Sparkles size={18} className="text-emerald-500" /> Success Board
-            </Link> */}
 {/* chat system - paused? */}
             {/* <button
               onClick={handleOpenChat}
@@ -546,7 +540,7 @@ const filteredLocations = availableLocations.filter((loc) =>
           <span>Messages</span>
         </button> */}
         <a
-  href="https://wa.me/9779868813739"
+  href="https://wa.me/9779805782305"
   target="_blank"
   rel="noopener noreferrer"
   className="flex flex-col items-center gap-1 text-gray-400 hover:text-green-500 transition-colors text-[10px] relative"
@@ -700,7 +694,7 @@ const filteredLocations = availableLocations.filter((loc) =>
                 </span>
               </Link>
 
-              <button
+              {/* <button
                 onClick={() => {
                   setIsSidebarOpen(false);
                   handleOpenChat();
@@ -714,7 +708,22 @@ const filteredLocations = availableLocations.filter((loc) =>
                 </div>
 
                 <ChevronRight size={16} />
-              </button>
+              </button> */}
+
+              <a
+  href="https://wa.me/9779805782305"
+  target="_blank"
+  rel="noopener noreferrer"
+  onClick={() => setIsSidebarOpen(false)}
+  className="w-full flex items-center justify-between p-3 text-gray-700 hover:bg-green-50/50 hover:text-green-600 rounded-xl font-semibold transition group text-left"
+>
+  <div className="flex items-center gap-3">
+    <MessageSquare size={18} className="text-gray-400 group-hover:text-green-600" />
+    <span>WhatsApp: +977 980-5782305</span>
+  </div>
+
+  <ChevronRight size={16} />
+</a>
             </div>
 
             <div className="p-4 border-t bg-gray-50">

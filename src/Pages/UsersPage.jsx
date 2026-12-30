@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { supabase } from '../api/supabase.js';
-import { Search, MapPin, ShieldCheck, Star, ChevronRight, UserMinus } from 'lucide-react';
+import { Search, MapPin, ShieldCheck, Star, ChevronRight, UserMinus,Phone } from 'lucide-react';
 import HomeLayout from '../Layouts/HomeLayout.jsx';
 import { Helmet } from 'react-helmet-async';
+
 
 function UsersPage() {
   const [searchParams] = useSearchParams();
@@ -90,6 +91,19 @@ function UsersPage() {
               <p className="text-xs text-slate-400 mt-1 max-w-xs">
                 We couldn't locate any accounts matching your search inputs. Try checking spellings or look up a different area.
               </p>
+              {/* Contact for Teacher Section */}
+  <div className="mt-6 pt-6 border-t border-slate-100 w-full flex flex-col items-center">
+    <p className="text-xs font-medium text-slate-500 mb-3">
+      Need the best teacher? Contact us directly!
+    </p>
+    <a
+     href="https://wa.me/9779805782305"
+      className="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-xl transition-colors"
+    >
+      <Phone size={14} />
+      +977 980-5782305
+    </a>
+  </div>
             </div>
           ) : (
             /* Dynamic Profile Match Render Loop Grid */
