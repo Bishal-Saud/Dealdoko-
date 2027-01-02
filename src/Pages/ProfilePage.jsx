@@ -4,7 +4,8 @@ import { supabase } from '../api/supabase.js';
 import { 
   CheckCircle, Star, ShieldCheck, Calendar, Award, 
   ArrowLeft, GraduationCap, Briefcase, MapPin, BookOpen, 
-  Layers, PhoneCall, Clock
+  Layers, PhoneCall, Clock,
+  MessageCircle
 } from 'lucide-react';
 import toast, { Toaster } from 'react-hot-toast';
 import HomeLayout from '../Layouts/HomeLayout.jsx';
@@ -249,71 +250,93 @@ function ProfilePage() {
             {/* MAIN CONTENT AREA: BIOGRAPHY & USER POSTS */}
             <div className="lg:col-span-2 space-y-6">
               
-              {/* Bio Block */}
-              <div className="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 space-y-3">
-                <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider flex items-center gap-2">
-                  <BookOpen size={16} className="text-blue-600" /> About Me
-                </h3>
-                <p className="text-xs text-slate-600 leading-relaxed font-medium">
-                  {profile?.bio || "This user hasn't customized their background biography overview yet."}
-                </p>
+  {/* Bio Block */}
+  <div className="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 space-y-3">
+    <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider flex items-center gap-2">
+      <BookOpen size={16} className="text-blue-600" /> About Me
+    </h3>
+    <p className="text-xs text-slate-600 leading-relaxed font-medium">
+      {profile?.bio || "This user hasn't customized their background biography overview yet."}
+    </p>
 
-                {profile?.skills && profile.skills.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5 pt-2">
-                    {profile.skills.map((skill, index) => (
-                      <span key={index} className="text-[11px] font-bold bg-slate-50 border border-slate-200 text-slate-700 px-2.5 py-1 rounded-xl">
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                )}
+    {profile?.skills && profile.skills.length > 0 && (
+      <div className="flex flex-wrap gap-1.5 pt-2">
+        {profile.skills.map((skill, index) => (
+          <span key={index} className="text-[11px] font-bold bg-slate-50 border border-slate-200 text-slate-700 px-2.5 py-1 rounded-xl">
+            {skill}
+          </span>
+        ))}
+      </div>
+    )}
+  </div>
+
+  {/* Course Listings Block */}
+  <div className="space-y-3">
+    <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider flex items-center gap-2">
+      <Layers size={16} className="text-amber-500" /> Posted Academic Classes ({teacherCourses.length})
+    </h3>
+
+    {teacherCourses.length === 0 ? (
+      <div className="bg-white rounded-2xl p-8 text-center border border-slate-100 text-slate-400 text-xs font-semibold shadow-sm">
+        No active academic tuition offerings posted on this profile.
+      </div>
+    ) : (
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {teacherCourses.map((course) => (
+          <div key={course.id} className="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm hover:shadow-md transition flex flex-col justify-between group">
+            <div>
+              <div className="flex justify-between items-start gap-2">
+                <span className="text-[9px] font-black bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md uppercase tracking-wider">
+                  {course.subject || "General"}
+                </span>
+                <span className="text-xs font-black text-emerald-600">
+                  Rs. {course.price ? parseFloat(course.price).toLocaleString() : '0'} /mo
+                </span>
               </div>
-
-              {/* Course Listings Block */}
-              <div className="space-y-3">
-                <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider flex items-center gap-2">
-                  <Layers size={16} className="text-amber-500" /> Posted Academic Classes ({teacherCourses.length})
-                </h3>
-
-                {teacherCourses.length === 0 ? (
-                  <div className="bg-white rounded-2xl p-8 text-center border border-slate-100 text-slate-400 text-xs font-semibold shadow-sm">
-                    No active academic tuition offerings posted on this profile.
-                  </div>
-                ) : (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {teacherCourses.map((course) => (
-                      <div key={course.id} className="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm hover:shadow-md transition flex flex-col justify-between group">
-                        <div>
-                          <div className="flex justify-between items-start gap-2">
-                            <span className="text-[9px] font-black bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md uppercase tracking-wider">
-                              {course.subject || "General"}
-                            </span>
-                            <span className="text-xs font-black text-emerald-600">
-                              Rs. {course.price ? parseFloat(course.price).toLocaleString() : '0'} /mo
-                            </span>
-                          </div>
-                          <h4 className="font-black text-slate-900 text-sm mt-2 group-hover:text-blue-600 transition">{course.title}</h4>
-                          <p className="text-[11px] text-slate-400 font-semibold mt-1 flex items-center gap-1">
-                            <Clock size={12} /> {course.timing || "Flexible Timings"}
-                          </p>
-                          <p className="text-xs text-slate-500 font-medium line-clamp-2 mt-2 leading-relaxed">
-                            {course.description}
-                          </p>
-                        </div>
-                        
-                        <button 
-                          onClick={initiateDirectCall}
-                          className="w-full mt-4 py-2 bg-slate-50 group-hover:bg-blue-600 text-slate-700 group-hover:text-white text-xs font-black rounded-xl transition flex items-center justify-center gap-1"
-                        >
-                          Contact Now <PhoneCall size={14} /> 
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-
+              <h4 className="font-black text-slate-900 text-sm mt-2 group-hover:text-blue-600 transition">{course.title}</h4>
+              <p className="text-[11px] text-slate-400 font-semibold mt-1 flex items-center gap-1">
+                <Clock size={12} /> {course.timing || "Flexible Timings"}
+              </p>
+              <p className="text-xs text-slate-500 font-medium line-clamp-2 mt-2 leading-relaxed">
+                {course.description}
+              </p>
             </div>
+            
+            <button 
+              onClick={initiateDirectCall}
+              className="w-full mt-4 py-2 bg-slate-50 group-hover:bg-blue-600 text-slate-700 group-hover:text-white text-xs font-black rounded-xl transition flex items-center justify-center gap-1"
+            >
+              Contact Now <PhoneCall size={14} /> 
+            </button>
+          </div>
+        ))}
+      </div>
+    )}
+  </div>
+
+  {/* TolPath WhatsApp Support Banner */}
+  <div className="bg-gradient-to-r from-emerald-50 via-white to-teal-50 rounded-3xl p-5 sm:p-6 border border-emerald-200/70 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="space-y-1">
+      <h4 className="text-sm font-black text-slate-900">
+        Need Help Finding the Best Teacher?
+      </h4>
+      <p className="text-xs text-slate-600 leading-relaxed font-medium">
+        Contact <span className="font-bold text-slate-800">TolPath</span> on WhatsApp and we&apos;ll help match you with the best home tutor for your child.
+      </p>
+    </div>
+
+    <a
+      href="https://wa.me/9779805782305?text=Hi%20TolPath%2C%20I%20need%20help%20finding%20the%20best%20home%20teacher."
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black rounded-2xl shadow-sm transition shrink-0 whitespace-nowrap"
+    >
+      <MessageCircle size={15} />
+      WhatsApp: +977 980-5782305
+    </a>
+  </div>
+
+</div>
           </div>
         </div>
       </div>
