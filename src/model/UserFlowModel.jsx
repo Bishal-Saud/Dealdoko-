@@ -124,13 +124,6 @@ function UserFlowModel({ user, isOpen, onClose, onPostCreated }) {
             <p className="text-xs text-red-500 bg-red-50 p-2.5 rounded-lg border border-red-100">{errorMsg}</p>
           )}
 
-          {/* Active Posting Region Readonly Badge */}
-          <div className="bg-blue-50/50 border border-blue-100 rounded-xl px-4 py-2 flex items-center justify-between text-xs">
-            <span className="text-slate-500 font-semibold">Publishing Context Region:</span>
-            <span className="font-black text-blue-700 uppercase tracking-wider bg-white px-2 py-0.5 rounded-md shadow-xs border border-blue-200">
-              {parentLocationName || "Loading..."}
-            </span>
-          </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
@@ -228,7 +221,7 @@ function UserFlowModel({ user, isOpen, onClose, onPostCreated }) {
 
           <div>
             <label className="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1 flex items-center gap-1">
-              <FileText className="w-3.5 h-3.5" /> Additional Details / Specific Needs
+              <FileText className="w-3.5 h-3.5" /> Additional Details / WhatsApp Contact Number
             </label>
             <textarea
               name="description"

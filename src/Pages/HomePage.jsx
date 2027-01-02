@@ -121,7 +121,10 @@
 
 // export default HomePage;
 
-import  { useState } from "react";
+
+import { useEffect, useState } from "react";
+import { Helmet } from "react-helmet-async";
+import toast from "react-hot-toast";
 import { Link } from "react-router-dom";
 import HomeLayout from "../Layouts/HomeLayout";
 import {
@@ -152,7 +155,12 @@ import HomeTutorModel from "../model/HomeTutorModel.jsx";
 import ImportantQuestions from "../components/ImportantQuestions.jsx";
 // import UserPosts from "../components/UserPosts.jsx";
 import tutorHero from '../assets/images/tutor-hero.png'
-import { Helmet } from "react-helmet-async";
+
+import { signInWithGoogle } from "../api/auth.js";
+
+const PENDING_FLOW_KEY = "tolpath_open_tutor_flow";
+
+
 
 
 function HomePage() {
@@ -160,7 +168,31 @@ function HomePage() {
   const [isFlowOpen, setIsFlowOpen] = useState(false);
   const [posts, setPosts] = useState([]);
   const [isLocationOpen, setIsLocationOpen] = useState(false);
+const [isLoggingIn, setIsLoggingIn] = useState(false);
 
+useEffect(() => {
+  if (user && sessionStorage.getItem(PENDING_FLOW_KEY) === "1") {
+    sessionStorage.removeItem(PENDING_FLOW_KEY);
+    setIsFlowOpen(true);
+  }
+}, [user]);
+
+const handleFindTutorClick = async () => {
+  if (user) {
+    setIsFlowOpen(true);
+    return;
+  }
+
+  setIsLoggingIn(true);
+  sessionStorage.setItem(PENDING_FLOW_KEY, "1");
+  try {
+    await signInWithGoogle("/");
+  } catch (err) {
+    sessionStorage.removeItem(PENDING_FLOW_KEY);
+    toast.error(err?.message || "Failed to start Google login.");
+    setIsLoggingIn(false);
+  }
+};
 const availableLocations = [
   "Mahendranagar (Bhimdatta Bazaar)",
   "Gaddachauki",
@@ -262,35 +294,39 @@ const availableLocations = [
                 <span className="font-semibold text-slate-800">Nepal</span>.
               </p>
 
-              {/* Blue Info Highlight Pill */}
-              <div>
-                <div className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-md shadow-blue-600/20 transition-all">
-                  <Home className="w-4 h-4 text-blue-100" />
-                  <span>Get the best home tutor for your child at your doorstep</span>
-                  <Sparkles className="w-4 h-4 text-blue-100" />
-                </div>
-              </div>
+ <div className="flex sm:inline-flex items-start sm:items-center gap-3 rounded-2xl sm:rounded-full bg-gradient-to-r from-indigo-500/10 via-purple-500/10 to-cyan-500/10 border border-indigo-500/20 px-3.5 py-2.5 sm:px-4 sm:py-2 text-xs sm:text-sm text-slate-800 backdrop-blur-sm select-none max-w-full">
+  <span className="mt-0.5 sm:mt-0 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg sm:rounded-full bg-white/80 border border-indigo-200/70 text-indigo-600">
+    <Home className="w-3.5 h-3.5" />
+  </span>
+  <span className="font-medium leading-snug text-left">
+    Get the best home tutor for your child at your doorstep
+  </span>
+</div>
+
 
               {/* Action Buttons */}
               <div className="flex flex-wrap items-center gap-3 pt-1">
-                {user ? (
-                  <button
-                    onClick={() => setIsFlowOpen(true)}
-                    className="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold px-6 py-3.5 rounded-xl transition-all shadow-md shadow-amber-400/25 active:scale-95 text-sm whitespace-nowrap cursor-pointer"
-                  >
-                    <PlusCircle className="w-4 h-4" />
-                    Post Tuition Requirement
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                ) : (
-                  <Link
-                    to="/login"
-                    className="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold px-6 py-3.5 rounded-xl transition-all shadow-md shadow-amber-400/25 active:scale-95 text-sm whitespace-nowrap"
-                  >
-                    Find a Tutor
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                )}
+             {user ? (
+  <button
+    type="button"
+    onClick={() => setIsFlowOpen(true)}
+    className="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold px-6 py-3.5 rounded-xl transition-all shadow-md shadow-amber-400/25 active:scale-95 text-sm whitespace-nowrap cursor-pointer"
+  >
+    <PlusCircle className="w-4 h-4" />
+    Post Tuition Requirement
+    <ArrowRight className="w-4 h-4" />
+  </button>
+) : (
+  <button
+    type="button"
+    disabled={isLoggingIn}
+    onClick={handleFindTutorClick}
+    className="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-500 disabled:opacity-70 text-slate-900 font-bold px-6 py-3.5 rounded-xl transition-all shadow-md shadow-amber-400/25 active:scale-95 text-sm whitespace-nowrap cursor-pointer"
+  >
+    {isLoggingIn ? "Redirecting to Google..." : "Find a Tutor"}
+    <ArrowRight className="w-4 h-4" />
+  </button>
+)}
 
                 <Link
                   to="/hometuitionjobs"

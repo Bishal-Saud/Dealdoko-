@@ -599,146 +599,194 @@ const filteredLocations = availableLocations.filter((loc) =>
         )}
       </nav>
 
-      {/* RIGHT SIDEBAR DRAWER */}
+   {/* RIGHT SIDEBAR DRAWER */}
+{isSidebarOpen && (
+  <div className="fixed inset-0 z-50 flex justify-end">
+    {/* Backdrop with soft blur */}
+    <div
+      className="absolute inset-0 bg-slate-950/40 backdrop-blur-md transition-opacity duration-300"
+      onClick={() => setIsSidebarOpen(false)}
+    />
 
-      {isSidebarOpen && (
-        <div className="fixed inset-0 z-50 flex justify-end">
-          <div
-            className="absolute inset-0 bg-blue-900/40 backdrop-blur-xs"
-            onClick={() => setIsSidebarOpen(false)}
-          />
+    {/* Glassmorphic Drawer */}
+    <div className="relative w-full max-w-xs md:max-w-sm h-full bg-white/85 backdrop-blur-2xl shadow-[0_0_50px_-12px_rgba(79,70,229,0.25)] border-l border-white/60 flex flex-col z-10">
+      
+      {/* Top Glow Bar */}
+      <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-400" />
 
-          <div className="relative w-full max-w-xs md:max-w-sm h-full bg-white shadow-2xl flex flex-col z-10">
-            <div className="p-4 border-b flex items-center justify-between bg-gray-50">
-              <span className="font-black text-gray-800 text-lg">
-                Account Menu
-              </span>
+      {/* Header */}
+      <div className="px-6 py-5 flex items-center justify-between">
+        <span className="text-xs font-bold uppercase tracking-[0.2em] text-slate-400">
+          Account
+        </span>
 
-              <button
-                onClick={() => setIsSidebarOpen(false)}
-                className="p-1.5 text-gray-500 hover:bg-gray-200 rounded-full"
-              >
-                <X size={20} />
-              </button>
-            </div>
+        <button
+          onClick={() => setIsSidebarOpen(false)}
+          className="p-2 text-slate-400 hover:text-slate-900 bg-slate-100/70 hover:bg-slate-200/70 rounded-full transition-all duration-200 hover:rotate-90"
+        >
+          <X size={18} />
+        </button>
+      </div>
 
-            <div className="p-6 border-b flex flex-col items-center text-center bg-gradient-to-b from-gray-50 to-white">
+      {/* Profile Hero Card */}
+      <div className="px-6 pb-6">
+        <div className="relative p-5 rounded-3xl bg-gradient-to-br from-slate-50 via-white to-indigo-50/50 border border-slate-200/60 shadow-sm flex items-center gap-4">
+          <div className="relative shrink-0">
+            {/* Subtle AI Gradient Ring */}
+            <div className="p-[2px] rounded-full bg-gradient-to-tr from-indigo-500 via-purple-500 to-cyan-400">
               <img
                 src={userAvatar}
-                alt="Profile Card"
-                className="w-24 h-24 rounded-full border-4 border-white shadow-lg object-cover mb-3"
+                alt="Profile"
+                className="w-14 h-14 rounded-full object-cover border-2 border-white bg-white"
               />
-
-              <h3 className="text-lg font-black text-gray-900">
-                {userFullName}
-              </h3>
-
-              <p className="text-xs text-gray-400 font-medium truncate max-w-full">
-                {currentUser?.email}
-              </p>
             </div>
+            {/* Online indicator */}
+            <span className="absolute bottom-0 right-0 w-3.5 h-3.5 bg-emerald-500 border-2 border-white rounded-full" />
+          </div>
 
-            {/* Menu Items */}
-
-            <div className="flex-1 overflow-y-auto py-4 px-3 space-y-1">
-              <Link
-                to="/profile"
-                onClick={() => setIsSidebarOpen(false)}
-                className="w-full flex items-center justify-between p-3 text-gray-700 hover:bg-blue-50/50 hover:text-blue-600 rounded-xl font-semibold transition group"
-              >
-                <div className="flex items-center gap-3">
-                  <UserCheckIcon size={18} className="text-gray-400" />
-
-                  <span>Profile</span>
-                </div>
-
-                <ChevronRightIcon size={16} />
-              </Link>
-
-              <Link
-                to={isVerifiedSeller ? "/seller-dashboard" : "/role"}
-                onClick={() => setIsSidebarOpen(false)}
-                className="w-full flex items-center justify-between p-3 text-gray-700 hover:bg-blue-50/50 hover:text-blue-600 rounded-xl font-semibold transition group"
-              >
-                <div className="flex items-center gap-3">
-                  <Store
-                    size={18}
-                    className={
-                      isVerifiedSeller ? "text-amber-500" : "text-gray-400"
-                    }
-                  />
-
-                  <span>
-                    {isVerifiedSeller
-                      ? "Teacher Dashboard"
-                      : "Become a Teacher"}
-                  </span>
-                </div>
-
-                <ChevronRight size={16} />
-              </Link>
-
-              <Link
-                to="/verify"
-                onClick={() => setIsSidebarOpen(false)}
-                className="w-full flex items-center justify-between p-3 text-gray-700 hover:bg-amber-50/50 hover:text-amber-600 rounded-xl font-semibold transition group"
-              >
-                <div className="flex items-center gap-3">
-                  <ShieldCheck size={18} className="text-gray-400" />
-
-                  <span>Verify User</span>
-                </div>
-
-                <span className="text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-md">
-                  KYC
-                </span>
-              </Link>
-
-              {/* <button
-                onClick={() => {
-                  setIsSidebarOpen(false);
-                  handleOpenChat();
-                }}
-                className="w-full flex items-center justify-between p-3 text-gray-700 hover:bg-blue-50/50 hover:text-blue-600 rounded-xl font-semibold transition group text-left"
-              >
-                <div className="flex items-center gap-3">
-                  <MessageSquare size={18} className="text-gray-400" />
-
-                  <span>Direct Messages</span>
-                </div>
-
-                <ChevronRight size={16} />
-              </button> */}
-
-              <a
-  href="https://wa.me/9779805782305"
-  target="_blank"
-  rel="noopener noreferrer"
-  onClick={() => setIsSidebarOpen(false)}
-  className="w-full flex items-center justify-between p-3 text-gray-700 hover:bg-green-50/50 hover:text-green-600 rounded-xl font-semibold transition group text-left"
->
-  <div className="flex items-center gap-3">
-    <MessageSquare size={18} className="text-gray-400 group-hover:text-green-600" />
-    <span>WhatsApp: +977 980-5782305</span>
-  </div>
-
-  <ChevronRight size={16} />
-</a>
-            </div>
-
-            <div className="p-4 border-t bg-gray-50">
-              <button
-                onClick={handleLogout}
-                className="w-full py-3 bg-red-50 hover:bg-red-100 text-red-600 font-bold rounded-xl flex items-center justify-center gap-2 transition border border-red-200/40"
-              >
-                <LogOut size={18} />
-
-                <span>Log Out</span>
-              </button>
-            </div>
+          <div className="min-w-0 flex-1">
+            <h3 className="text-base font-bold text-slate-900 truncate tracking-tight">
+              {userFullName}
+            </h3>
+            <p className="text-xs text-slate-500 truncate mt-0.5">
+              {currentUser?.email}
+            </p>
           </div>
         </div>
-      )}
+      </div>
+
+      {/* Menu Items */}
+      <div className="flex-1 overflow-y-auto px-4 space-y-1.5">
+        <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+          Workspace
+        </p>
+
+        {/* Profile */}
+        <Link
+          to="/profile"
+          onClick={() => setIsSidebarOpen(false)}
+          className="w-full flex items-center justify-between p-2.5 rounded-2xl text-slate-700 hover:bg-white hover:shadow-sm border border-transparent hover:border-slate-200/60 transition-all duration-200 group"
+        >
+          <div className="flex items-center gap-3.5">
+            <div className="w-9 h-9 rounded-xl bg-slate-100 group-hover:bg-indigo-50 flex items-center justify-center transition-colors">
+              <UserCheckIcon
+                size={18}
+                className="text-slate-500 group-hover:text-indigo-600 transition-colors"
+              />
+            </div>
+            <span className="text-sm font-semibold text-slate-700 group-hover:text-slate-900">
+              Profile
+            </span>
+          </div>
+          <ChevronRightIcon
+            size={16}
+            className="text-slate-300 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all"
+          />
+        </Link>
+
+        {/* Teacher Dashboard */}
+        <Link
+          to={isVerifiedSeller ? "/seller-dashboard" : "/role"}
+          onClick={() => setIsSidebarOpen(false)}
+          className="w-full flex items-center justify-between p-2.5 rounded-2xl text-slate-700 hover:bg-white hover:shadow-sm border border-transparent hover:border-slate-200/60 transition-all duration-200 group"
+        >
+          <div className="flex items-center gap-3.5">
+            <div
+              className={`w-9 h-9 rounded-xl flex items-center justify-center transition-colors ${
+                isVerifiedSeller
+                  ? "bg-amber-50 group-hover:bg-amber-100/80"
+                  : "bg-slate-100 group-hover:bg-indigo-50"
+              }`}
+            >
+              <Store
+                size={18}
+                className={
+                  isVerifiedSeller
+                    ? "text-amber-500"
+                    : "text-slate-500 group-hover:text-indigo-600 transition-colors"
+                }
+              />
+            </div>
+            <span className="text-sm font-semibold text-slate-700 group-hover:text-slate-900">
+              {isVerifiedSeller ? "Teacher Dashboard" : "Become a Teacher"}
+            </span>
+          </div>
+          <ChevronRight
+            size={16}
+            className="text-slate-300 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all"
+          />
+        </Link>
+
+        {/* Verify User */}
+        <Link
+          to="/verify"
+          onClick={() => setIsSidebarOpen(false)}
+          className="w-full flex items-center justify-between p-2.5 rounded-2xl text-slate-700 hover:bg-white hover:shadow-sm border border-transparent hover:border-amber-200/60 transition-all duration-200 group"
+        >
+          <div className="flex items-center gap-3.5">
+            <div className="w-9 h-9 rounded-xl bg-slate-100 group-hover:bg-amber-50 flex items-center justify-center transition-colors">
+              <ShieldCheck
+                size={18}
+                className="text-slate-500 group-hover:text-amber-600 transition-colors"
+              />
+            </div>
+            <span className="text-sm font-semibold text-slate-700 group-hover:text-slate-900">
+              Verify User
+            </span>
+          </div>
+          <span className="text-[10px] font-bold tracking-wider uppercase bg-gradient-to-r from-amber-100 to-orange-100 text-amber-700 border border-amber-200/60 px-2.5 py-0.5 rounded-full">
+            KYC
+          </span>
+        </Link>
+
+        {/* Divider */}
+        <div className="pt-4 pb-1 px-3">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            Support
+          </p>
+        </div>
+
+        {/* WhatsApp */}
+        <a
+          href="https://wa.me/9779805782305"
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => setIsSidebarOpen(false)}
+          className="w-full flex items-center justify-between p-2.5 rounded-2xl text-slate-700 hover:bg-emerald-50/70 hover:shadow-sm border border-transparent hover:border-emerald-200/60 transition-all duration-200 group"
+        >
+          <div className="flex items-center gap-3.5">
+            <div className="w-9 h-9 rounded-xl bg-emerald-50 group-hover:bg-emerald-100 flex items-center justify-center transition-colors">
+              <MessageSquare size={18} className="text-emerald-600" />
+            </div>
+            <div className="text-left">
+              <p className="text-sm font-semibold text-slate-700 group-hover:text-emerald-800 leading-tight">
+                WhatsApp Support
+              </p>
+              <p className="text-[11px] text-slate-400 group-hover:text-emerald-600/80">
+                +977 980-5782305
+              </p>
+            </div>
+          </div>
+          <ChevronRight
+            size={16}
+            className="text-slate-300 group-hover:text-emerald-600 group-hover:translate-x-0.5 transition-all"
+          />
+        </a>
+      </div>
+
+      {/* Footer / Logout */}
+      <div className="p-4">
+        <button
+          onClick={handleLogout}
+          className="w-full py-3 bg-slate-900 hover:bg-rose-600 text-white text-sm font-semibold rounded-2xl flex items-center justify-center gap-2 transition-all duration-200 shadow-sm hover:shadow-rose-500/20"
+        >
+          <LogOut size={16} />
+          <span>Log Out</span>
+        </button>
+      </div>
+    </div>
+  </div>
+)}
 
       {/* AUTH MODAL */}
 
